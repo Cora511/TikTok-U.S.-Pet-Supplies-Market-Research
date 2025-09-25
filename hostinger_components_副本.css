@@ -1,0 +1,416 @@
+/* 
+ * Hostinger风格UI组件库
+ * 可复用的现代化渐变设计组件
+ * 作者: AI产品经理 & UI设计师
+ */
+
+/* ===== 基础重置和变量 ===== */
+:root {
+  /* 主色调 */
+  --primary-purple: #6c5ce7;
+  --primary-purple-dark: #5a4fcf;
+  --primary-purple-light: #a29bfe;
+  
+  /* 渐变色 */
+  --gradient-main: linear-gradient(135deg, #1a1a2e 0%, #16213e 25%, #0f3460 50%, #533483 75%, #6c5ce7 100%);
+  --gradient-overlay: radial-gradient(circle at 30% 20%, rgba(108, 92, 231, 0.3) 0%, transparent 50%),
+                      radial-gradient(circle at 70% 80%, rgba(108, 92, 231, 0.2) 0%, transparent 50%);
+  
+  /* 中性色 */
+  --white: #ffffff;
+  --black: #000000;
+  --gray-50: #f8f9fa;
+  --gray-100: #e9ecef;
+  --gray-600: #666666;
+  --gray-900: #333333;
+  
+  /* 强调色 */
+  --accent-purple: #8b5cf6;
+  
+  /* 阴影 */
+  --shadow-sm: 0 2px 10px rgba(0,0,0,0.1);
+  --shadow-md: 0 4px 15px rgba(108, 92, 231, 0.4);
+  --shadow-lg: 0 6px 20px rgba(108, 92, 231, 0.6);
+  
+  /* 圆角 */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 20px;
+  --radius-full: 50%;
+  
+  /* 字体 */
+  --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+}
+
+/* ===== 导航栏组件 ===== */
+.hg-navbar {
+  background: var(--white);
+  padding: 12px 0;
+  box-shadow: var(--shadow-sm);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  transition: all 0.3s ease;
+}
+
+.hg-navbar--transparent {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+}
+
+.hg-nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+}
+
+.hg-logo {
+  font-size: 24px;
+  font-weight: bold;
+  color: var(--gray-900);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+
+
+.hg-nav-menu {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+  margin: 0;
+  padding: 0;
+}
+
+.hg-nav-menu a {
+  text-decoration: none;
+  color: var(--gray-900);
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+
+
+.hg-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+/* ===== 按钮组件 ===== */
+.hg-btn {
+  padding: 16px 32px;
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  text-align: center;
+  font-family: var(--font-family);
+}
+
+.hg-btn--primary {
+  background: var(--primary-purple);
+  color: var(--white);
+  box-shadow: var(--shadow-md);
+}
+
+
+
+.hg-btn--secondary {
+  background: var(--gray-50);
+  border: 1px solid var(--gray-100);
+  color: var(--gray-900);
+}
+
+
+
+.hg-btn--sm {
+  padding: 8px 16px;
+  font-size: 14px;
+}
+
+.hg-btn--lg {
+  padding: 20px 40px;
+  font-size: 18px;
+}
+
+/* ===== Hero区域组件 ===== */
+.hg-hero {
+  background: var(--gradient-main);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hg-hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--gradient-overlay);
+}
+
+.hg-hero-content {
+  text-align: center;
+  color: var(--white);
+  max-width: 800px;
+  padding: 0 20px;
+  position: relative;
+  z-index: 2;
+}
+
+.hg-hero-title {
+  font-size: clamp(3rem, 8vw, 6rem);
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 20px;
+  letter-spacing: -0.02em;
+}
+
+.hg-hero-subtitle {
+  font-size: clamp(1.1rem, 2.5vw, 1.3rem);
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 40px;
+  font-weight: 400;
+}
+
+/* ===== 标签组件 ===== */
+.hg-tag {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 8px 16px;
+  border-radius: var(--radius-lg);
+  font-size: 14px;
+  font-weight: 500;
+  display: inline-block;
+  margin-bottom: 30px;
+  color: var(--white);
+}
+
+.hg-tag--solid {
+  background: var(--primary-purple);
+  border: 1px solid var(--primary-purple);
+}
+
+.hg-tag--outline {
+  background: transparent;
+  border: 1px solid var(--primary-purple);
+  color: var(--primary-purple);
+}
+
+/* ===== 浮动元素组件 ===== */
+.hg-floating-btn {
+  position: fixed;
+  width: 60px;
+  height: 60px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--white);
+  font-size: 24px;
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+  z-index: 999;
+}
+
+.hg-floating-btn--chat {
+  background: var(--accent-purple);
+  bottom: 30px;
+  right: 30px;
+}
+
+.hg-floating-btn--support {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  top: 50%;
+  right: 20px;
+  font-size: 20px;
+}
+
+
+
+/* ===== 卡片组件 ===== */
+.hg-card {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+
+
+.hg-card--glass {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--white);
+}
+
+/* ===== 容器组件 ===== */
+.hg-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.hg-container--sm {
+  max-width: 800px;
+}
+
+.hg-container--lg {
+  max-width: 1400px;
+}
+
+/* ===== 网格系统 ===== */
+.hg-grid {
+  display: grid;
+  gap: 20px;
+}
+
+.hg-grid--2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.hg-grid--3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.hg-grid--4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+/* ===== 文字样式 ===== */
+.hg-text-center {
+  text-align: center;
+}
+
+.hg-text-white {
+  color: var(--white);
+}
+
+.hg-text-primary {
+  color: var(--primary-purple);
+}
+
+.hg-text-lg {
+  font-size: 1.25rem;
+}
+
+.hg-text-xl {
+  font-size: 1.5rem;
+}
+
+.hg-text-2xl {
+  font-size: 2rem;
+}
+
+/* ===== 间距工具类 ===== */
+.hg-mt-4 { margin-top: 1rem; }
+.hg-mb-4 { margin-bottom: 1rem; }
+.hg-ml-4 { margin-left: 1rem; }
+.hg-mr-4 { margin-right: 1rem; }
+.hg-pt-4 { padding-top: 1rem; }
+.hg-pb-4 { padding-bottom: 1rem; }
+.hg-pl-4 { padding-left: 1rem; }
+.hg-pr-4 { padding-right: 1rem; }
+
+/* ===== 响应式断点 ===== */
+@media (max-width: 768px) {
+  .hg-nav-menu {
+    display: none;
+  }
+  
+  .hg-grid--2,
+  .hg-grid--3,
+  .hg-grid--4 {
+    grid-template-columns: 1fr;
+  }
+  
+  .hg-floating-btn {
+    width: 50px;
+    height: 50px;
+    font-size: 20px;
+  }
+  
+  .hg-floating-btn--chat {
+    bottom: 20px;
+    right: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hg-nav-container {
+    padding: 0 15px;
+  }
+  
+  .hg-logo {
+    font-size: 20px;
+  }
+  
+  .hg-btn {
+    padding: 14px 28px;
+    font-size: 15px;
+  }
+}
+
+/* ===== 动画效果已移除 ===== */
+
+/* ===== 工具类 ===== */
+.hg-hidden {
+  display: none;
+}
+
+.hg-visible {
+  display: block;
+}
+
+.hg-flex {
+  display: flex;
+}
+
+.hg-flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hg-relative {
+  position: relative;
+}
+
+.hg-absolute {
+  position: absolute;
+}
+
+.hg-fixed {
+  position: fixed;
+}
+
+.hg-z-10 {
+  z-index: 10;
+}
+
+.hg-z-50 {
+  z-index: 50;
+}
+
+.hg-z-100 {
+  z-index: 100;
+}
